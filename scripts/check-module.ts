@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "HR Service Delivery";
 const MODULE_SLUG = "hrsd";
-const KEY_ENTITIES: string[] = ["HR Case","Department","Employee","Knowledge Article","HR Service","Reply Template","Assignment Rule","HR Team","HR Team Member","Location","Employee Journey","Journey Step","Journey Template","Journey Template Step","Form Answer","Form Question","Case Approval","Case Task","Document Type","Employee Document","Employee Relations Case","Involved Person","Case Service Level","Service Level Target","Case Participant","Satisfaction Rating","Employee Group","Announcement"];
+const KEY_ENTITIES: string[] = ["HR Cases","Departments","Employees","Locations","Knowledge Articles","Employee Journeys","Journey Steps","Journey Template Steps","Journey Templates","HR Services","Document Types","Employee Documents","Policies","Policy Acknowledgments","Response Templates","HR Team Members","HR Teams","Letter Templates","Employee Relations Cases","Involved Parties","Form Answers","Form Questions","Case Approvals","Disciplinary Actions","Signature Requests","Signers","Service Level Targets","Audiences","Announcements","Satisfaction Ratings"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

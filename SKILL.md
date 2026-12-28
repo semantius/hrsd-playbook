@@ -3,12 +3,13 @@ name: hrsd-playbook
 description: >-
   Build a free HR Service Delivery (HRSD) module on Semantius. Use for
   requests to build an HRSD, HR help desk, HR case management or HR ticketing
-  system, in any wording. Typical entities: HR Case, Department, Employee,
-  Knowledge Article, HR Service, Reply Template, Assignment Rule, HR Team, HR
-  Team Member, Location, Employee Journey, Journey Step, Journey Template,
-  Journey Template Step, Form Answer, Form Question, Case Approval.
-  Agent-first system of record: entities, relationships, roles, permissions,
-  rules and business logic, from a data model driven by metadata.
+  system, in any wording. Typical entities: HR Cases, Departments, Employees,
+  Locations, Knowledge Articles, Employee Journeys, Journey Steps, Journey
+  Template Steps, Journey Templates, HR Services, Document Types, Employee
+  Documents, Policies, Policy Acknowledgments, Response Templates, HR Team
+  Members, HR Teams, Letter Templates, Employee Relations Cases, Involved
+  Parties. Agent-first system of record: entities, relationships, roles,
+  permissions, rules and business logic, from a data model driven by metadata.
 ---
 
 # HRSD Playbook
@@ -28,37 +29,41 @@ against the user's instance.
 
 **Core:**
 
-- HR cases. Entities: HR Case, Department, Employee. Enums: Case Priority,
-  Case Resolution Reason, Contact Channel, HR Case Category.
-- HR knowledge base. Entities: Knowledge Article. Enums: Knowledge Category.
+- HR cases. Entities: HR Cases, Departments, Employees, Locations. Enums:
+  Case Category, Case Channel, Case Priority, Case Resolution.
+- Knowledge articles. Entities: Knowledge Articles. Enums: Article Category.
 
 **Common:**
 
-- HR service catalog. Entities: HR Service, HR Case. Enums: HR Case
-  Category.
-- Reply templates. Entities: Reply Template.
-- Automatic case assignment. Entities: Assignment Rule, Department, HR Case,
-  HR Service, HR Team, HR Team Member, Location. Enums: HR Case Category.
-- Onboarding and offboarding. Entities: Employee Journey, Journey Step,
-  Journey Template, Employee, Journey Template Step. Enums: Journey Type.
-- Request forms per service. Entities: Form Answer, Form Question, HR Case,
-  HR Service.
-- HR teams. Entities: HR Team, HR Case, HR Team Member.
-- Request approvals. Entities: Case Approval, HR Case.
+- Employee journeys. Entities: Employee Journeys, Journey Steps, Journey
+  Template Steps, Journey Templates, Employees. Enums: Journey Type.
+- HR service catalog. Entities: HR Services. Enums: Service Category.
+- Employee documents. Entities: Document Types, Employee Documents,
+  Employees.
+- Policy acknowledgments. Entities: Policies, Policy Acknowledgments,
+  Employees.
+- Response templates. Entities: Response Templates.
+- HR teams. Entities: HR Team Members, HR Teams.
+- HR letters. Entities: Letter Templates, Document Types, Employee
+  Documents, Employees.
+- Employee relations cases. Entities: Employee Relations Cases, Involved
+  Parties. Enums: Issue Type.
 
 **Also available:**
 
-- Case tasks for several people. Entities: Case Task, HR Case.
-- Employee files. Entities: Document Type, Employee Document, Employee.
-- Employee relations cases. Entities: Employee Relations Case, Involved
-  Person, Employee. Enums: Employee Relations Issue Type.
-- Service level targets. Entities: Case Service Level, Service Level Target,
-  HR Case, HR Service. Enums: Case Priority.
-- More people on a case. Entities: Case Participant, Employee, HR Case.
-- Case satisfaction ratings. Entities: Satisfaction Rating, HR Case.
-- Content for selected employee groups. Entities: Employee Group,
-  Announcement, Department, Employee, HR Service, Knowledge Article, Location.
-- HR announcements. Entities: Announcement.
+- Request forms. Entities: Form Answers, Form Questions, HR Cases, HR
+  Services.
+- Case approvals. Entities: Case Approvals, HR Cases.
+- Disciplinary actions. Entities: Disciplinary Actions, Employees. Enums:
+  Corrective Action Type, Issue Type.
+- Document signatures. Entities: Signature Requests, Signers, Employee
+  Documents, Employees.
+- Service level targets. Entities: Service Level Targets, HR Cases. Enums:
+  Case Category, Case Priority.
+- Audiences. Entities: Audiences, Departments, Employees, Knowledge
+  Articles, Locations.
+- Announcements. Entities: Announcements.
+- Satisfaction ratings. Entities: Satisfaction Ratings.
 
 **On request:**
 
@@ -67,51 +72,47 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Policy acknowledgments. Entities: Employee, HR Policy, Policy
-  Acknowledgment, Policy Version.
-- Article feedback. Entities: Article Feedback, Knowledge Article.
-- Article reviews. Entities: Article Review, Knowledge Article.
-- Electronic signatures. Entities: Employee, Employee Document, Signature
-  Request, Signer.
-- Employee data changes. Entities: Employee, Employee Data Change.
-- Letters from templates. Entities: Document Type, Employee, Employee
-  Document, Letter Template.
-- Related cases. Entities: Case Link, HR Case.
-- Standard approval steps per service. Entities: Approval Step, Case
-  Approval, HR Case, HR Service.
-- Standard task lists per service. Entities: Case Task, HR Case, HR
-  Service, Standard Task.
-- Document requests to employees. Entities: Document Request, Document
-  Type, Employee, Employee Document.
-- HR chat conversations. Entities: Chat Conversation, Chat Message,
-  Employee, HR Case.
-- Working hours and holidays for targets. Entities: Case Service Level,
-  Holiday, Location, Service Level Target, Working Hours Schedule.
-- Disciplinary actions. Entities: Disciplinary Action, Employee.
-- Documents sent to many employees. Entities: Distribution Recipient,
-  Document Distribution, Employee, Employee Document.
-- Exit interviews. Entities: Employee, Exit Interview, Leaving Reason.
-- Leave of absence cases. Entities: Employee, Leave Case, Leave
-  Certification, Leave Period, Leave Type.
-- Workplace accommodations. Entities: Accommodation Request, Employee,
-  Workplace Accommodation.
-- Workplace investigations. Entities: Allegation, Employee, Employee
-  Relations Case, Investigation Interview, Involved Person.
-- Anonymous reports. Entities: Anonymous Report, Anonymous Report Message.
-- Article translations. Entities: Article Translation, Knowledge Article.
-- Document retention rules. Entities: Document Type, Employee Document,
-  Retention Rule.
-- Letter drafts and status. Entities: Employee, HR Letter, Letter
-  Template.
-- Satisfaction surveys. Entities: Employee, HR Case, Survey, Survey
-  Answer, Survey Question, Survey Response.
-- Shared task lists. Entities: Case Task, Standard Task, Standard Task
-  List.
-- Substitute approvers. Entities: Approval Substitute, Case Approval,
-  Employee.
-- Time spent on cases. Entities: HR Case, Time Entry.
-- Legal holds. Entities: Employee, Employee Document, Legal Hold, Legal
-  Hold Employee.
+- Accommodation requests. Entities: Accommodation Requests,
+  Accommodations, Employees.
+- Article feedback. Entities: Article Feedback, Knowledge Articles.
+- Case checklists. Entities: Checklist Steps, Checklist Templates.
+- Workplace investigations. Entities: Allegations, Employee Relations
+  Cases, Employees, Investigation Interviews, Investigations, Involved
+  Parties.
+- Document retention. Entities: Document Types, Employee Documents,
+  Retention Rules.
+- Routing rules. Entities: HR Team Members, HR Teams, Routing Rules.
+- Case participants. Entities: Case Participants, HR Cases.
+- Exit interviews. Entities: Exit Interviews.
+- Business hours. Entities: Business Hours, Holidays, Service Level
+  Targets.
+- Article reviews. Entities: Article Reviews, Knowledge Articles.
+- Document requests. Entities: Document Requests, Document Types, Employee
+  Documents, Employees.
+- Article translations. Entities: Article Translations, Knowledge
+  Articles.
+- Form I-9 records. Entities: Form I-9 Records.
+- HR chat. Entities: Chat Conversations, Chat Messages.
+- HR partner assignments. Entities: Departments, Employees, HR Partner
+  Assignments, Locations.
+- Journey phases. Entities: Employee Journeys, Journey Phases, Journey
+  Steps, Journey Template Steps, Journey Templates.
+- Satisfaction surveys. Entities: Survey Answers, Survey Questions, Survey
+  Responses, Surveys.
+- Approval delegations. Entities: Approval Delegations, Case Approvals.
+- Article versions. Entities: Article Versions, Knowledge Articles.
+- Document distributions. Entities: Distribution Recipients, Document
+  Distributions, Employee Documents.
+- Legal holds. Entities: Employee Documents, Employees, Legal Hold
+  Custodians, Legal Holds.
+- Vendor inquiries. Entities: Vendor Inquiries, Vendors.
+- Deletion requests. Entities: Deletion Requests, Employee Documents.
+- Time tracking. Entities: Time Entries.
+- Interview templates. Entities: Interview Templates, Investigation
+  Interviews, Investigations.
+- Case targets. Entities: Case Targets, HR Cases, Service Level Targets.
+- Policy versions. Entities: Policies, Policy Acknowledgments, Policy
+  Versions.
 
 **Related domains:**
 
@@ -120,30 +121,70 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Core HR (Department, Employee, Location)
-- Payroll (Department, Employee, Leave Type, Location)
-- Benefits Administration (Department, Employee)
-- Absence and Leave Management (Department, Employee, Location)
-- Recruiting (Department, Employee, Location)
-- IT Service Management (Department, Employee, Location)
-- Learning Management (Department, Employee)
-- Whistleblowing and Ethics Hotline
-- Project Management
-- Performance Management
-- Time and Attendance (Employee, Leave Type)
-- Employee Intranet
+- Core HR (Departments, Employees, Locations)
+- Payroll (Departments, Employees, Locations)
+- Benefits Administration (Employees)
+- Leave and absence management (Employees, Locations)
+- Recruiting (Departments, Locations)
+- IT Service Management (Departments, Employees, Locations, Vendors)
+- Ethics and compliance hotline
+- Employee engagement surveys
+- Learning management (Employees)
+- Internal communications
 
 Similar products: Freshservice for Business Teams, Jira Service Management,
-ServiceNow HR Service Delivery, UKG HR Service Delivery, Zendesk Employee
-Service, Dovetail HR Service Delivery, Zoho People.
+ServiceNow HR Service Delivery, Zendesk, Dovetail, UKG HR Service Delivery,
+HappyFox.
 
 **Notes (modeling facts the build applies):**
 
-- Employee Document records the date until which it must be kept and whether
-  an open charge stops its deletion (personnel record retention law).
-- Employee Document records the training provider, duration, core
-  competencies and certification of a training record (California personnel
-  file law).
+- Employees records the date employment ends (Form I-9 retention rule).
+- Employee Documents records whether a document is on legal hold (federal
+  discrimination charge rule).
+- Policy Acknowledgments records the employee's signature (New York
+  harassment policy law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Employee data from the HRIS (Departments, Employees, Locations): Bring
+  employees, departments and locations in from the HR information system on
+  a schedule and keep them current.
+- Cases from email (HR Cases): Turn an email to the HR mailbox into a case
+  and add replies to it.
+- Electronic signature service (Employee Documents, Signature Requests):
+  Send documents to a signing service and bring back the signed copy.
+- Cases from chat (HR Cases): Let employees open and follow a case from
+  Slack or Microsoft Teams.
+- Letter as PDF (Employee Documents, Letter Templates): Produce a finished
+  PDF of a letter from its template and the employee's data.
+- AI answers from articles (HR Cases, Knowledge Articles): Answer an
+  employee's question from the published articles before a case is opened.
+- Journey start from the HR system (Employee Journeys, Employees): Start
+  an onboarding or offboarding journey when the HR information system
+  reports a hire or a termination.
+- Automatic closing of resolved cases (HR Cases): Close a resolved case by
+  itself when the employee has not replied for a set number of days.
+- IT ticket for a journey task (Journey Steps): Open a ticket in the IT
+  service desk for an equipment or access task and bring back its status.
+- Scheduled document disposal (Employee Documents, Retention Rules):
+  Delete documents on a schedule when their retention period has ended and
+  no hold applies.
+- Actions in the HRIS from a case (Employees, HR Cases): Look up or change
+  data in the HRIS while working on a case, such as a time off balance or a
+  home address.
+- Employment law content library (Knowledge Articles): Bring in ready-made
+  employment law articles from an outside content provider and update them
+  when laws change.
+- Reports from an ethics hotline (Employee Relations Cases): Take over
+  reports from an outside ethics hotline as employee relations cases.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -217,19 +258,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Policy acknowledgments, Article feedback, Article reviews, Electronic
-   signatures, Employee data changes and 22 more. Just ask if you want to
+   Accommodation requests, Article feedback, Case checklists, Workplace
+   investigations, Document retention and 22 more. Just ask if you want to
    see the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (HR service catalog, Reply
-   templates, Automatic case assignment, Onboarding and offboarding, Request
-   forms per service, HR teams, Request approvals), and apply any feature
-   choices already named in the request. Also available features (Case tasks
-   for several people, Employee files, Employee relations cases, Service
-   level targets, More people on a case, Case satisfaction ratings, Content
-   for selected employee groups, HR announcements) are included only when
-   the request or questionnaire chooses them.
+   core features and the common features (Employee journeys, HR service
+   catalog, Employee documents, Policy acknowledgments, Response templates,
+   HR teams, HR letters, Employee relations cases), and apply any feature
+   choices already named in the request. Also available features (Request
+   forms, Case approvals, Disciplinary actions, Document signatures, Service
+   level targets, Audiences, Announcements, Satisfaction ratings) are
+   included only when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -264,3 +304,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `hrsd-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
